@@ -228,7 +228,10 @@ class SaleService:
     ) -> PaginatedSalesResponse:
         filter_query: dict = {}
         if product_id:
-            filter_query["items.product_id"] = product_id
+            valid_pids = [product_id]
+            if ObjectId.is_valid(product_id):
+                valid_pids.append(ObjectId(product_id))
+            filter_query["items.product_id"] = {"$in": valid_pids}
 
         total = await db.sales.count_documents(filter_query)
         total_pages = max(1, math.ceil(total / page_size)) if total > 0 else 1
@@ -241,7 +244,9 @@ class SaleService:
         all_product_ids = set()
         for doc in sale_docs:
             for item in doc.get("items", []):
-                all_product_ids.add(item["product_id"])
+                raw_pid = item.get("product_id")
+                if raw_pid:
+                    all_product_ids.add(str(raw_pid))
 
         valid_obj_ids = [ObjectId(pid) for pid in all_product_ids if ObjectId.is_valid(pid)]
         prod_cursor = db.products.find({"_id": {"$in": valid_obj_ids}}, {"_id": 1, "sku": 1, "name": 1})
@@ -252,15 +257,17 @@ class SaleService:
         for s in sale_docs:
             line_items = []
             for it in s.get("items", []):
-                meta = prod_map.get(it["product_id"], {})
+                raw_pid = it.get("product_id")
+                pid_str = str(raw_pid) if raw_pid else ""
+                meta = prod_map.get(pid_str, {})
                 line_items.append(
                     SaleItemResponse(
-                        product_id=it["product_id"],
+                        product_id=pid_str,
                         product_sku=it.get("product_sku") or meta.get("sku"),
                         product_name=it.get("product_name") or meta.get("name"),
-                        quantity=it["quantity"],
-                        unit_price=float(it["unit_price"]),
-                        total_price=float(it["total_price"]),
+                        quantity=int(it.get("quantity", 0)),
+                        unit_price=float(it.get("unit_price", 0.0)),
+                        total_price=float(it.get("total_price", 0.0)),
                     )
                 )
 
@@ -292,19 +299,24 @@ class SaleService:
         if not doc:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Sale not found.")
 
-        item_pids = [ObjectId(it["product_id"]) for it in doc.get("items", []) if ObjectId.is_valid(it["product_id"])]
+        item_pids = []
+        for it in doc.get("items", []):
+            raw_pid = it.get("product_id")
+            if raw_pid and ObjectId.is_valid(str(raw_pid)):
+                item_pids.append(ObjectId(str(raw_pid)))
+
         prod_cursor = db.products.find({"_id": {"$in": item_pids}}, {"_id": 1, "sku": 1, "name": 1})
         prods = await prod_cursor.to_list(length=len(item_pids))
         prod_map = {str(p["_id"]): p for p in prods}
 
         line_items = [
             SaleItemResponse(
-                product_id=it["product_id"],
-                product_sku=it.get("product_sku") or prod_map.get(it["product_id"], {}).get("sku"),
-                product_name=it.get("product_name") or prod_map.get(it["product_id"], {}).get("name"),
-                quantity=it["quantity"],
-                unit_price=float(it["unit_price"]),
-                total_price=float(it["total_price"]),
+                product_id=str(it.get("product_id", "")),
+                product_sku=it.get("product_sku") or prod_map.get(str(it.get("product_id", "")), {}).get("sku"),
+                product_name=it.get("product_name") or prod_map.get(str(it.get("product_id", "")), {}).get("name"),
+                quantity=int(it.get("quantity", 0)),
+                unit_price=float(it.get("unit_price", 0.0)),
+                total_price=float(it.get("total_price", 0.0)),
             )
             for it in doc.get("items", [])
         ]

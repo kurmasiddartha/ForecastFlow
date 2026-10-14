@@ -367,8 +367,8 @@ export function ProductsPage() {
                         </div>
                       </td>
                       <td className="py-4 px-4">
-                        <div className="text-base font-semibold text-slate-900">${product.selling_price.toFixed(2)}</div>
-                        <div className="text-xs text-slate-500 mt-0.5">Cost: ${product.cost_price.toFixed(2)}</div>
+                        <div className="text-base font-semibold text-slate-900">₹{product.selling_price.toFixed(2)}</div>
+                        <div className="text-xs text-slate-500 mt-0.5">Cost: ₹{product.cost_price.toFixed(2)}</div>
                       </td>
                       <td className="py-4 px-4">
                         <span
@@ -514,7 +514,7 @@ export function ProductsPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1" htmlFor="costPrice">
-                Cost Price ($) *
+                Cost Price (₹) *
               </label>
               <input
                 id="costPrice"
@@ -530,7 +530,7 @@ export function ProductsPage() {
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1" htmlFor="sellingPrice">
-                Selling Price ($) *
+                Selling Price (₹) *
               </label>
               <input
                 id="sellingPrice"

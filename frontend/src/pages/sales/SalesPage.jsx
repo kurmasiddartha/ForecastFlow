@@ -6,7 +6,7 @@ import { SaleDetailModal } from '../../components/sales/SaleDetailModal';
 import { Pagination } from '../../components/common/Pagination';
 import {
   TrendingUp,
-  DollarSign,
+  IndianRupee,
   ShoppingCart,
   Package,
   PlusCircle,
@@ -147,10 +147,10 @@ export function SalesPage() {
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Total Revenue</span>
-            <DollarSign className="h-4 w-4 text-slate-400" />
+            <IndianRupee className="h-4 w-4 text-slate-400" />
           </div>
           <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-            ${currentTotalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            ₹{currentTotalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </p>
           <p className="mt-1 text-xs text-slate-500 truncate">Current page view</p>
         </div>
@@ -183,7 +183,7 @@ export function SalesPage() {
             <ArrowUpRight className="h-4 w-4 text-slate-400" />
           </div>
           <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-            ${avgOrderValue.toFixed(2)}
+            ₹{avgOrderValue.toFixed(2)}
           </p>
           <p className="mt-1 text-xs text-slate-500 truncate">Per sales order average</p>
         </div>
@@ -312,7 +312,7 @@ export function SalesPage() {
                         {saleUnits}
                       </td>
                       <td className="py-4 px-4 text-right font-bold text-slate-900 text-base">
-                        ${(sale.total_amount || 0).toFixed(2)}
+                        ₹{(sale.total_amount || 0).toFixed(2)}
                       </td>
                       <td className="py-4 px-4 text-slate-600 max-w-xs truncate text-sm">
                         {sale.notes || <span className="text-slate-300 italic">—</span>}
@@ -337,8 +337,10 @@ export function SalesPage() {
         {/* Pagination */}
         <div className="border-t border-slate-100 p-4">
           <Pagination
-            currentPage={page}
+            page={page}
             totalPages={totalPages}
+            total={totalSalesCount}
+            pageSize={15}
             onPageChange={(p) => setPage(p)}
           />
         </div>

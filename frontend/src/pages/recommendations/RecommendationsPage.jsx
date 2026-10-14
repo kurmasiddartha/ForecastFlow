@@ -95,7 +95,7 @@ export function RecommendationsPage() {
       setSummary(res.summary);
       setRecommendations(res.items || []);
       setTotalPages(res.total_pages || 1);
-      setTotalCount(res.total_count || 0);
+      setTotalCount(res.total ?? res.total_count ?? 0);
     } catch (err) {
       console.error('Failed to load recommendations:', err);
       setError(err?.response?.data?.detail || err.message || 'Failed to load restock recommendations.');
@@ -121,8 +121,9 @@ export function RecommendationsPage() {
         planningHorizonDays: Number(planningHorizonDays),
         save: true,
       });
+      const generatedCount = Array.isArray(res) ? res.length : (res?.summary?.total_recommendations || 0);
       setSuccessMessage(
-        `Generated ${res.summary?.total_recommendations || 0} restock recommendations across a ${planningHorizonDays}-day review window.`
+        `Generated ${generatedCount} restock recommendations across a ${planningHorizonDays}-day review window.`
       );
       await fetchRecommendations();
     } catch (err) {
@@ -154,8 +155,10 @@ export function RecommendationsPage() {
     setError('');
     try {
       const res = await recommendationService.convertToPurchase(confirmOrderTarget.id);
+      const poId = res.purchase_id || res.purchase_order_id || 'PO';
+      const poQty = res.quantity ?? res.ordered_quantity ?? confirmOrderTarget.suggested_order_quantity;
       setSuccessMessage(
-        `Purchase Order #${res.purchase_order_id} created successfully for ${res.ordered_quantity} units of ${confirmOrderTarget.product_name}!`
+        `Purchase Order #${poId.slice(-8).toUpperCase()} created successfully for ${poQty} units of ${confirmOrderTarget.product_name}!`
       );
       setConfirmOrderTarget(null);
       await fetchRecommendations();
@@ -389,7 +392,7 @@ export function RecommendationsPage() {
         onClose={() => setConfirmOrderTarget(null)}
         onConfirm={handleConfirmOrder}
         title="Confirm Restock Purchase Order"
-        message={`Are you sure you want to generate a formal Purchase Order for ${confirmOrderTarget?.suggested_order_quantity} units of ${confirmOrderTarget?.product_name}? Total estimated commitment is $${confirmOrderTarget?.estimated_cost?.toFixed(2)}.`}
+        message={`Are you sure you want to generate a formal Purchase Order for ${confirmOrderTarget?.suggested_order_quantity} units of ${confirmOrderTarget?.product_name}? Total estimated commitment is ₹${confirmOrderTarget?.estimated_cost?.toFixed(2)}.`}
         confirmText="Generate Purchase Order"
         confirmVariant="primary"
       />

@@ -1,8 +1,8 @@
 import React from 'react';
 import { Modal } from '../common/Modal';
-import { Calendar, Hash, Truck, DollarSign, CheckCircle2, Clock, XCircle } from 'lucide-react';
+import { Calendar, Hash, Truck, IndianRupee, CheckCircle2, Clock, XCircle } from 'lucide-react';
 
-export function PurchaseDetailModal({ isOpen, onClose, purchase }) {
+export function PurchaseDetailModal({ isOpen, onClose, purchase, onReceive, isReceiving = false }) {
   if (!purchase) return null;
 
   const totalUnits = purchase.items?.reduce((acc, it) => acc + (it.quantity || 0), 0) || 0;
@@ -124,10 +124,10 @@ export function PurchaseDetailModal({ isOpen, onClose, purchase }) {
                       {item.quantity}
                     </td>
                     <td className="py-3 px-3.5 text-right text-slate-600 font-mono">
-                      ${(item.unit_cost || 0).toFixed(2)}
+                      ₹{(item.unit_cost || 0).toFixed(2)}
                     </td>
                     <td className="py-3 px-3.5 text-right font-bold text-slate-900 font-mono">
-                      ${(item.total_cost || 0).toFixed(2)}
+                      ₹{(item.total_cost || 0).toFixed(2)}
                     </td>
                   </tr>
                 ))}
@@ -142,7 +142,7 @@ export function PurchaseDetailModal({ isOpen, onClose, purchase }) {
                   </td>
                   <td></td>
                   <td className="py-3 px-3.5 text-right text-slate-900 font-black font-mono">
-                    ${(purchase.total_amount || 0).toFixed(2)}
+                    ₹{(purchase.total_amount || 0).toFixed(2)}
                   </td>
                 </tr>
               </tfoot>
@@ -151,7 +151,20 @@ export function PurchaseDetailModal({ isOpen, onClose, purchase }) {
         </div>
 
         {/* Footer */}
-        <div className="flex justify-end pt-2 border-t border-slate-100">
+        <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+          <div>
+            {purchase.status === 'ordered' && onReceive && (
+              <button
+                type="button"
+                disabled={isReceiving}
+                onClick={() => onReceive(purchase)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-emerald-500 disabled:opacity-50 transition-colors"
+              >
+                <CheckCircle2 className="h-4 w-4" />
+                <span>{isReceiving ? 'Updating Inventory...' : 'Receive Shipment & Add to Stock'}</span>
+              </button>
+            )}
+          </div>
           <button
             type="button"
             onClick={onClose}

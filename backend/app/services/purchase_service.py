@@ -261,5 +261,62 @@ class PurchaseService:
             created_at=doc.get("created_at", datetime.now(timezone.utc)),
         )
 
+    @staticmethod
+    async def receive_purchase(db: AsyncIOMotorDatabase, purchase_id: str) -> PurchaseResponse:
+        """Transitions an ordered Purchase Order to 'received', increases inventory on hand, and logs audit movements."""
+        if not ObjectId.is_valid(purchase_id):
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Purchase not found.")
+
+        doc = await db.purchases.find_one({"_id": ObjectId(purchase_id)})
+        if not doc:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Purchase not found.")
+
+        if doc.get("status") == "received":
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="This Purchase Order has already been received.",
+            )
+
+        now = datetime.now(timezone.utc)
+        items_data = doc.get("items", [])
+
+        # Increment product stock on hand and create stock movements
+        for item in items_data:
+            pid = str(item.get("product_id", ""))
+            qty = int(item.get("quantity", 0))
+            if not ObjectId.is_valid(pid) or qty <= 0:
+                continue
+
+            p_obj_id = ObjectId(pid)
+            p_current = await db.products.find_one({"_id": p_obj_id})
+            if p_current:
+                prev_stock = int(p_current.get("current_stock", 0))
+                new_stock = prev_stock + qty
+
+                await db.products.update_one(
+                    {"_id": p_obj_id},
+                    {"$set": {"current_stock": new_stock, "updated_at": now}},
+                )
+
+                movement_doc = {
+                    "product_id": pid,
+                    "movement_type": "PURCHASE",
+                    "quantity": qty,
+                    "previous_stock": prev_stock,
+                    "new_stock": new_stock,
+                    "reference_id": purchase_id,
+                    "notes": f"Purchase Order delivery received (PO-{purchase_id[:8].upper()})",
+                    "created_at": now,
+                }
+                await db.stock_movements.insert_one(movement_doc)
+
+        # Update purchase status to received
+        await db.purchases.update_one(
+            {"_id": ObjectId(purchase_id)},
+            {"$set": {"status": "received", "updated_at": now}},
+        )
+
+        return await PurchaseService.get_purchase(db, purchase_id)
+
 
 purchase_service = PurchaseService()

@@ -54,7 +54,7 @@ export function RestockRecommendationsWidget({
           <div className="text-right text-xs">
             <span className="text-slate-400">Total Commitment:</span>
             <span className="ml-1 font-bold text-slate-900">
-              ${totalBudget.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              ₹{totalBudget.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </span>
           </div>
           <Link
@@ -122,7 +122,7 @@ export function RestockRecommendationsWidget({
                     </td>
 
                     <td className="py-4 px-4 whitespace-nowrap font-bold text-base text-slate-900 font-mono">
-                      ${rec.estimated_cost.toFixed(2)}
+                      ₹{rec.estimated_cost.toFixed(2)}
                     </td>
 
                     <td className="py-4 px-4 text-center whitespace-nowrap">

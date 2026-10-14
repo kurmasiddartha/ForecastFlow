@@ -28,6 +28,7 @@ class RecommendationResponse(BaseModel):
     product_id: str
     product_name: str = "Product"
     product_sku: str = "SKU"
+    category_id: Optional[str] = None
     category_name: Optional[str] = None
     supplier_id: Optional[str] = None
     supplier_name: Optional[str] = None

@@ -156,11 +156,11 @@ export function PptPage() {
           {/* Quick Action Badges */}
           <div className="flex flex-wrap items-center gap-2 self-start lg:self-center">
             <Link
-              to="/demo"
+              to="/dashboard"
               className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-all hover:scale-105"
             >
               <Sparkles className="h-4 w-4" />
-              <span>Launch Live Demo</span>
+              <span>Live Application</span>
             </Link>
             <Link
               to="/dashboard"
@@ -1034,7 +1034,7 @@ function CircularComplianceMatrix() {
       title: 'Dataset selection and description, Project planning milestones (CO2)',
       slideRef: 'Slide 12, 15',
       status: 'Fully Addressed',
-      description: 'Siddu Kirana 26-SKU benchmark catalog, 35 days sales history, and official percentage completion table (Modules 95%, Docs 90%, Paper 80%).'
+      description: 'Rahul Kirana 26-SKU benchmark catalog, 35 days sales history, and official percentage completion table (Modules 95%, Docs 90%, Paper 80%).'
     },
     {
       code: 'Param 4',

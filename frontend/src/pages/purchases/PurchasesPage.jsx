@@ -7,7 +7,7 @@ import { PurchaseDetailModal } from '../../components/purchases/PurchaseDetailMo
 import { Pagination } from '../../components/common/Pagination';
 import {
   Truck,
-  DollarSign,
+  IndianRupee,
   Package,
   PlusCircle,
   Search,
@@ -43,6 +43,7 @@ export function PurchasesPage() {
   // Notifications
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isReceiving, setIsReceiving] = useState(false);
 
   const fetchDropdowns = async () => {
     try {
@@ -90,6 +91,24 @@ export function PurchasesPage() {
     fetchPurchases();
     fetchDropdowns(); // refresh stock numbers
     setTimeout(() => setSuccessMessage(''), 5000);
+  };
+
+  const handleReceivePurchase = async (purchase) => {
+    if (!purchase || purchase.status === 'received') return;
+    setIsReceiving(true);
+    setErrorMessage('');
+    try {
+      await purchaseService.receive(purchase.id);
+      handlePurchaseSuccess(`Purchase Order #${purchase.id.slice(-8).toUpperCase()} marked as received! Inventory on hand has been updated.`);
+      if (selectedPurchaseDetail && selectedPurchaseDetail.id === purchase.id) {
+        setSelectedPurchaseDetail(null);
+      }
+    } catch (err) {
+      console.error('Failed to receive purchase order:', err);
+      setErrorMessage(err?.response?.data?.detail || err.message || 'Failed to receive purchase order.');
+    } finally {
+      setIsReceiving(false);
+    }
   };
 
   const filteredPurchases = purchases.filter((p) => {
@@ -153,10 +172,10 @@ export function PurchasesPage() {
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Total Spend</span>
-            <DollarSign className="h-4 w-4 text-slate-400" />
+            <IndianRupee className="h-4 w-4 text-slate-400" />
           </div>
           <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-            ${currentTotalSpend.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            ₹{currentTotalSpend.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </p>
           <p className="mt-1 text-xs text-slate-500 truncate">Current page view</p>
         </div>
@@ -345,16 +364,29 @@ export function PurchasesPage() {
                         {purchaseUnits}
                       </td>
                       <td className="py-4 px-4 text-right font-bold text-slate-900 text-base">
-                        ${(purchase.total_amount || 0).toFixed(2)}
+                        ₹{(purchase.total_amount || 0).toFixed(2)}
                       </td>
                       <td className="py-4 px-4 text-right whitespace-nowrap">
-                        <button
-                          onClick={() => setSelectedPurchaseDetail(purchase)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
-                        >
-                          <Eye className="h-3.5 w-3.5 text-slate-500" />
-                          <span>View</span>
-                        </button>
+                        <div className="flex items-center justify-end gap-1.5">
+                          {purchase.status === 'ordered' && (
+                            <button
+                              onClick={() => handleReceivePurchase(purchase)}
+                              disabled={isReceiving}
+                              className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 disabled:opacity-50 transition-colors cursor-pointer"
+                              title="Mark shipment as received and add units to stock"
+                            >
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              <span>Receive</span>
+                            </button>
+                          )}
+                          <button
+                            onClick={() => setSelectedPurchaseDetail(purchase)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+                          >
+                            <Eye className="h-3.5 w-3.5 text-slate-500" />
+                            <span>View</span>
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );
@@ -367,8 +399,10 @@ export function PurchasesPage() {
         {/* Pagination */}
         <div className="border-t border-slate-100 p-4">
           <Pagination
-            currentPage={page}
+            page={page}
             totalPages={totalPages}
+            total={totalPurchasesCount}
+            pageSize={15}
             onPageChange={(p) => setPage(p)}
           />
         </div>
@@ -387,6 +421,8 @@ export function PurchasesPage() {
         isOpen={Boolean(selectedPurchaseDetail)}
         onClose={() => setSelectedPurchaseDetail(null)}
         purchase={selectedPurchaseDetail}
+        onReceive={handleReceivePurchase}
+        isReceiving={isReceiving}
       />
     </div>
   );

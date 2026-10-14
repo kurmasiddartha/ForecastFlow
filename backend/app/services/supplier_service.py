@@ -94,7 +94,8 @@ class SupplierService:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Supplier not found.")
 
         # Check if products reference this supplier
-        product_count = await db.products.count_documents({"supplier_id": supplier_id})
+        supp_ids = [ObjectId(supplier_id), supplier_id] if ObjectId.is_valid(supplier_id) else [supplier_id]
+        product_count = await db.products.count_documents({"supplier_id": {"$in": supp_ids}})
         if product_count > 0:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,

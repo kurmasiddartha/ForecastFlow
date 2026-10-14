@@ -2,7 +2,7 @@ import React from 'react';
 import {
   AlertTriangle,
   Clock,
-  DollarSign,
+  IndianRupee,
   Package,
 } from 'lucide-react';
 
@@ -35,12 +35,12 @@ export function RecommendationKpis({ summary }) {
     },
     {
       title: 'Procurement Budget',
-      value: `$${(summary.total_estimated_budget ?? 0).toLocaleString(undefined, {
+      value: `₹${(summary.total_estimated_budget ?? 0).toLocaleString(undefined, {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       })}`,
       subtext: `${summary.ordered_count ?? 0} converted to purchase order`,
-      icon: DollarSign,
+      icon: IndianRupee,
       isCritical: false,
     },
   ];

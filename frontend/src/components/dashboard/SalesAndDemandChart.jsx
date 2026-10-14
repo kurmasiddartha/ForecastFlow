@@ -23,7 +23,7 @@ function CustomTooltip({ active, payload, label }) {
           <div className="flex items-center justify-between gap-4">
             <span className="text-slate-500 font-medium">Revenue:</span>
             <span className="font-extrabold text-slate-900">
-              ${revenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              ₹{revenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </span>
           </div>
           <div className="flex items-center justify-between gap-4">
@@ -80,14 +80,14 @@ export function SalesAndDemandChart({ data = [] }) {
         <div>
           <h2 className="text-lg font-bold tracking-tight text-slate-900">Sales & Demand Trajectory</h2>
           <p className="text-xs font-semibold text-slate-500 mt-0.5">
-            <span className="text-indigo-600 font-bold">${totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span> revenue • {totalUnits.toLocaleString()} units sold
+            <span className="text-indigo-600 font-bold">₹{totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span> revenue • {totalUnits.toLocaleString()} units sold
           </p>
         </div>
 
         <div className="flex items-center gap-4 text-xs font-semibold text-slate-500">
           <div className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-indigo-600" />
-            <span>Revenue ($)</span>
+            <span>Revenue (₹)</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-sky-500" />
@@ -117,7 +117,7 @@ export function SalesAndDemandChart({ data = [] }) {
               tick={{ fontSize: 11, fill: '#64748b', fontWeight: 500 }}
               tickLine={false}
               axisLine={false}
-              tickFormatter={(v) => `$${v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v}`}
+              tickFormatter={(v) => `₹${v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v}`}
             />
             <YAxis
               yAxisId="right"

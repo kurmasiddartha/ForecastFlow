@@ -299,7 +299,7 @@ export function CreatePurchaseModal({
                     {/* Unit Cost */}
                     <div className="col-span-4 sm:col-span-2">
                       <label className="block text-[11px] font-medium text-slate-500 mb-1">
-                        Cost ($)
+                        Cost (₹)
                       </label>
                       <input
                         type="number"
@@ -317,7 +317,7 @@ export function CreatePurchaseModal({
                         Total
                       </label>
                       <div className="py-2 text-xs font-bold text-slate-900">
-                        ${lineTotal.toFixed(2)}
+                        ₹{lineTotal.toFixed(2)}
                       </div>
                     </div>
 
@@ -347,7 +347,7 @@ export function CreatePurchaseModal({
           <div>
             <p className="text-xs text-slate-500 font-medium">Grand Total Procurement Cost</p>
             <p className="text-2xl font-black text-slate-900 mt-0.5 tracking-tight">
-              ${totalAmount.toFixed(2)}
+              ₹{totalAmount.toFixed(2)}
             </p>
           </div>
           <div className="text-right text-xs text-slate-500">
@@ -383,7 +383,7 @@ export function CreatePurchaseModal({
             ) : (
               <>
                 <PackagePlus className="h-4 w-4" />
-                Submit Order (${totalAmount.toFixed(2)})
+                Submit Order (₹{totalAmount.toFixed(2)})
               </>
             )}
           </button>

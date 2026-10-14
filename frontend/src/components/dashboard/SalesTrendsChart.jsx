@@ -9,7 +9,7 @@ import {
   CartesianGrid,
   Legend,
 } from 'recharts';
-import { TrendingUp, DollarSign } from 'lucide-react';
+import { TrendingUp, IndianRupee } from 'lucide-react';
 
 function CustomTooltip({ active, payload, label }) {
   if (active && payload && payload.length) {
@@ -26,7 +26,7 @@ function CustomTooltip({ active, payload, label }) {
               <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
               Revenue:
             </span>
-            <span className="font-bold text-slate-900">${revenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+            <span className="font-bold text-slate-900">₹{revenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
           </div>
           <div className="flex items-center justify-between gap-4">
             <span className="text-slate-500 flex items-center gap-1">
@@ -78,14 +78,14 @@ export function SalesTrendsChart({ data = [] }) {
             </h3>
           </div>
           <p className="text-xs text-slate-500 mt-0.5">
-            Total of <strong className="text-slate-800">${totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> revenue across {totalUnits.toLocaleString()} units sold.
+            Total of <strong className="text-slate-800">₹{totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> revenue across {totalUnits.toLocaleString()} units sold.
           </p>
         </div>
 
         <div className="flex items-center gap-3 text-xs text-slate-500">
           <div className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
-            <span>Revenue ($)</span>
+            <span>Revenue (₹)</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-sky-500"></span>
@@ -119,7 +119,7 @@ export function SalesTrendsChart({ data = [] }) {
               tick={{ fontSize: 11, fill: '#94a3b8' }}
               tickLine={false}
               axisLine={false}
-              tickFormatter={(v) => `$${v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v}`}
+              tickFormatter={(v) => `₹${v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v}`}
             />
             <YAxis
               yAxisId="right"

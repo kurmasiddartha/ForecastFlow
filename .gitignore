@@ -33,6 +33,7 @@ htmlcov/
 venv/
 ENV/
 
+
 # Node / Frontend
 node_modules/
 npm-debug.log*
@@ -54,3 +55,4 @@ Thumbs.db
 # Presentations & Raw Template Files (Root directory only)
 /ppt/
 !frontend/src/pages/ppt/
+/project.md

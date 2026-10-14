@@ -84,7 +84,7 @@ export const SLIDES_DATA = [
         { num: 7, title: "User / Stakeholder Requirement Analysis", desc: "Store owner, inventory clerk, supplier roles & functional/non-functional specs", slideRef: 9 },
         { num: 8, title: "Software Requirements / Technology Stack", desc: "React 18, Vite 5, FastAPI, scikit-learn, MongoDB Atlas, Tailwind CSS", slideRef: 10 },
         { num: 9, title: "Hardware Requirements", desc: "Workstation development specs, cloud server sizing & handheld client viewports", slideRef: 11 },
-        { num: 10, title: "Data Sets Requirement", desc: "Siddu Kirana 26-SKU benchmark catalog, 35-day transaction series & attributes", slideRef: 12 },
+        { num: 10, title: "Data Sets Requirement", desc: "Rahul Kirana 26-SKU benchmark catalog, 35-day transaction series & attributes", slideRef: 12 },
         { num: 11, title: "Proposed Architecture & UML Diagrams", desc: "System Architecture, Class Diagram, Use Case, Activity & Sequence Models", slideRef: 13 },
         { num: 12, title: "Innovation in the Project", desc: "Automated Champion Model Tournament & closed-loop 1-click PO restock formula", slideRef: 14 },
         { num: 13, title: "Plan of Action & Milestones Completion (%)", desc: "Module status (95%), draft report (90%), research paper & ERP progress", slideRef: 15 },
@@ -455,10 +455,10 @@ export const SLIDES_DATA = [
     subtitle: "Evaluation Parameter 3: Dataset Selection & Benchmark Description (CO2)",
     category: "Data",
     coTag: "CO2",
-    badge: "Siddu Kirana Benchmark",
+    badge: "Rahul Kirana Benchmark",
     content: {
       type: "dataset",
-      description: "To mirror realistic Indian retail conditions, the project utilizes the 'Siddu Kirana & General Store' benchmark operational dataset, capturing 35 days of continuous retail transactions, stock adjustments, and supplier delivery logs.",
+      description: "To mirror realistic Indian retail conditions, the project utilizes the 'Rahul Kirana & General Store' benchmark operational dataset, capturing 35 days of continuous retail transactions, stock adjustments, and supplier delivery logs.",
       attributes: [
         { name: "Total SKUs (Catalog)", value: "26 Fast-Moving Products", desc: "Covering essential daily groceries, packaged foods, and staples" },
         { name: "Product Categories", value: "4 Essential Aisles", desc: "Grains & Flours, Edible Oils, Pulses & Dal, Packaged Staples" },
@@ -617,6 +617,6 @@ export const SLIDES_DATA = [
         }
       ]
     },
-    notes: "Conclude by thanking the evaluators and inviting questions, emphasizing our ready live demo at /demo and live dashboard at /dashboard."
+    notes: "Conclude by thanking the evaluators and inviting questions, emphasizing our ready live application and dashboard at /dashboard."
   }
 ];

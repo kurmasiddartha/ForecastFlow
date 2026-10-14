@@ -156,3 +156,45 @@ def test_list_sales_and_purchases(client, auth_headers):
     assert purchases_res.status_code == 200
     assert "items" in purchases_res.json()
     assert purchases_res.json()["total"] >= 1
+
+
+def test_receive_ordered_purchase(client, auth_headers, setup_catalog):
+    prod_id = setup_catalog["product"]["id"]
+    supp_id = setup_catalog["supplier_id"]
+
+    # 1. Create an ordered purchase (does not increase stock yet)
+    before_prod = client.get(f"/api/v1/products/{prod_id}", headers=auth_headers).json()
+    stock_before = before_prod["current_stock"]
+
+    create_res = client.post(
+        "/api/v1/purchases",
+        headers=auth_headers,
+        json={
+            "supplier_id": supp_id,
+            "status": "ordered",
+            "items": [{"product_id": prod_id, "quantity": 10, "unit_cost": 8.0}],
+        },
+    )
+    assert create_res.status_code == 201
+    po = create_res.json()
+    po_id = po["id"]
+    assert po["status"] == "ordered"
+
+    # Stock should remain unchanged
+    after_create_prod = client.get(f"/api/v1/products/{prod_id}", headers=auth_headers).json()
+    assert after_create_prod["current_stock"] == stock_before
+
+    # 2. Mark as received via PATCH /purchases/{id}/receive
+    receive_res = client.patch(f"/api/v1/purchases/{po_id}/receive", headers=auth_headers)
+    assert receive_res.status_code == 200
+    updated_po = receive_res.json()
+    assert updated_po["status"] == "received"
+
+    # Stock should now be incremented by 10
+    after_receive_prod = client.get(f"/api/v1/products/{prod_id}", headers=auth_headers).json()
+    assert after_receive_prod["current_stock"] == stock_before + 10
+
+    # Repeating receive should be rejected with 400
+    repeat_res = client.patch(f"/api/v1/purchases/{po_id}/receive", headers=auth_headers)
+    assert repeat_res.status_code == 400
+

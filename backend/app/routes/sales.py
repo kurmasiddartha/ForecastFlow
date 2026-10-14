@@ -32,7 +32,7 @@ async def create_sale(
 )
 async def list_sales(
     page: int = Query(default=1, ge=1, description="Page number"),
-    page_size: int = Query(default=20, ge=1, le=100, description="Items per page"),
+    page_size: int = Query(default=20, ge=1, le=500, description="Items per page"),
     product_id: Optional[str] = Query(default=None, description="Filter by product ID"),
     db: AsyncIOMotorDatabase = Depends(get_database),
     current_user: UserResponse = Depends(get_current_active_user),

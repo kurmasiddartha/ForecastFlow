@@ -103,7 +103,7 @@ export function RecommendationTable({
 
                   {/* Estimated Cost */}
                   <td className="py-4 px-3 text-right whitespace-nowrap text-base font-semibold text-slate-900">
-                    ${(rec.estimated_cost ?? 0).toFixed(2)}
+                    ₹{(rec.estimated_cost ?? 0).toFixed(2)}
                   </td>
 
                   {/* Actions */}

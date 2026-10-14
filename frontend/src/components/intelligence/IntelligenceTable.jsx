@@ -57,7 +57,7 @@ const renderRiskBadge = (item) => {
           Stockout Risk ({item.stockout_risk})
         </span>
         <span className="text-xs text-rose-600 font-medium mt-0.5">
-          Shortfall: {item.projected_shortfall_units}u (${item.revenue_at_risk.toFixed(2)})
+          Shortfall: {item.projected_shortfall_units}u (₹{item.revenue_at_risk.toFixed(2)})
         </span>
       </div>
     );
@@ -71,7 +71,7 @@ const renderRiskBadge = (item) => {
           Dead Stock
         </span>
         <span className="text-xs text-amber-700 font-medium mt-0.5">
-          ${item.dead_stock_capital.toFixed(2)} tied up
+          ₹{item.dead_stock_capital.toFixed(2)} tied up
         </span>
       </div>
     );
@@ -85,7 +85,7 @@ const renderRiskBadge = (item) => {
           Overstock ({item.overstock_risk})
         </span>
         <span className="text-xs text-blue-700 font-medium mt-0.5">
-          +{item.excess_units}u excess (${item.excess_capital_tied_up.toFixed(2)})
+          +{item.excess_units}u excess (₹{item.excess_capital_tied_up.toFixed(2)})
         </span>
       </div>
     );

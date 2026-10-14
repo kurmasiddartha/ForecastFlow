@@ -61,8 +61,10 @@ export function DashboardPage() {
     setError('');
     try {
       const res = await recommendationService.convertToPurchase(confirmOrderTarget.id);
+      const poId = res.purchase_id || res.purchase_order_id || 'PO';
+      const poQty = res.quantity ?? res.ordered_quantity ?? confirmOrderTarget.suggested_order_quantity;
       setSuccessMessage(
-        `Purchase Order #${res.purchase_order_id} created successfully for ${res.ordered_quantity} units of ${confirmOrderTarget.product_name}.`
+        `Purchase Order #${poId.slice(-8).toUpperCase()} created successfully for ${poQty} units of ${confirmOrderTarget.product_name}.`
       );
       setConfirmOrderTarget(null);
       await fetchDashboard();
@@ -259,7 +261,7 @@ export function DashboardPage() {
         onClose={() => setConfirmOrderTarget(null)}
         onConfirm={handleConfirmOrder}
         title="Confirm Restock Purchase Order"
-        message={`Generate formal Purchase Order for ${confirmOrderTarget?.suggested_order_quantity} units of ${confirmOrderTarget?.product_name}? Estimated cost is $${confirmOrderTarget?.estimated_cost?.toFixed(2)}.`}
+        message={`Generate formal Purchase Order for ${confirmOrderTarget?.suggested_order_quantity} units of ${confirmOrderTarget?.product_name}? Estimated cost is ₹${confirmOrderTarget?.estimated_cost?.toFixed(2)}.`}
         confirmText="Generate Purchase Order"
         isDanger={false}
       />

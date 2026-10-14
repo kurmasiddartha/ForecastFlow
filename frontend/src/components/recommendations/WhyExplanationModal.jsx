@@ -106,7 +106,7 @@ export function WhyExplanationModal({ isOpen, onClose, recommendation }) {
           <div className="text-right text-xs">
             <span className="text-slate-500">Estimated Cost:</span>
             <div className="text-base font-semibold text-slate-900 mt-0.5">
-              ${(recommendation.estimated_cost ?? 0).toFixed(2)}
+              ₹{(recommendation.estimated_cost ?? 0).toFixed(2)}
             </div>
           </div>
         </div>

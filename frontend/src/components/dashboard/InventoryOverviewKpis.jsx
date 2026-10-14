@@ -1,5 +1,5 @@
 import React from 'react';
-import { Package, DollarSign, TrendingUp, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { Package, IndianRupee, TrendingUp, AlertTriangle, ShieldCheck } from 'lucide-react';
 
 export function InventoryOverviewKpis({ inventoryOverview, salesOverview }) {
   if (!inventoryOverview || !salesOverview) return null;
@@ -17,17 +17,17 @@ export function InventoryOverviewKpis({ inventoryOverview, salesOverview }) {
     },
     {
       label: 'Inventory Value',
-      value: `$${(inventoryOverview.total_inventory_value ?? 0).toLocaleString(undefined, {
+      value: `₹${(inventoryOverview.total_inventory_value ?? 0).toLocaleString(undefined, {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       })}`,
       detail: 'Current stock at cost value',
-      icon: DollarSign,
+      icon: IndianRupee,
       iconBg: 'bg-emerald-50 border border-emerald-100 text-emerald-600',
     },
     {
       label: 'Sales Revenue',
-      value: `$${(salesOverview.total_revenue ?? 0).toLocaleString(undefined, {
+      value: `₹${(salesOverview.total_revenue ?? 0).toLocaleString(undefined, {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       })}`,

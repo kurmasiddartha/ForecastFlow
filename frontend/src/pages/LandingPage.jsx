@@ -23,7 +23,7 @@ import {
   FileText,
   BadgePercent,
   ChevronRight,
-  DollarSign,
+  IndianRupee,
   Package,
 } from 'lucide-react';
 import { PublicNavbar } from '../components/layout/PublicNavbar';
@@ -76,11 +76,11 @@ export function LandingPage() {
             </Link>
 
             <Link
-              to="/demo"
+              to="/login"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 px-6 sm:px-7 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-slate-800 shadow-xs transition-all hover:scale-[1.02]"
             >
               <Store className="h-4 w-4 sm:h-5 sm:w-5 text-indigo-600" />
-              <span>Explore Kirana Demo</span>
+              <span>Rahul Kirana Login</span>
             </Link>
           </div>
         </div>
@@ -138,7 +138,7 @@ export function LandingPage() {
                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                 }`}
               >
-                <DollarSign className="h-3.5 w-3.5 text-amber-600" />
+                <IndianRupee className="h-3.5 w-3.5 text-amber-600" />
                 <span>Dead Stock Defense</span>
               </button>
             </div>
@@ -283,7 +283,7 @@ export function LandingPage() {
 
                 {/* 1-Click PO CTA Button */}
                 <Link
-                  to="/demo"
+                  to="/dashboard"
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-4 text-xs sm:text-sm shadow-sm transition-all hover:scale-[1.01]"
                 >
                   <ShoppingCart className="h-4 w-4" />
@@ -523,7 +523,7 @@ export function LandingPage() {
                   <span>Real Retail Walkthrough</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900">
-                  Siddu Kirana & General Store
+                  Rahul Kirana & General Store
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600">
                   Campus-area grocery store managing 250+ SKUs across FMCG, dry grains, and dairy.
@@ -532,11 +532,11 @@ export function LandingPage() {
 
               <div className="flex items-center gap-3">
                 <Link
-                  to="/demo"
+                  to="/login"
                   className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 text-xs sm:text-sm shadow-sm transition-all hover:scale-[1.02]"
                 >
                   <Sparkles className="h-4 w-4" />
-                  <span>Launch Live Simulation</span>
+                  <span>Launch Kirana Store</span>
                 </Link>
               </div>
             </div>
@@ -580,11 +580,11 @@ export function LandingPage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/demo"
+                to="/login"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 text-white font-bold px-6 py-3.5 text-sm transition-all"
               >
                 <Sparkles className="h-4 w-4" />
-                <span>Test Interactive Demo</span>
+                <span>Explore Kirana Store</span>
               </Link>
             </div>
           </div>
@@ -606,7 +606,6 @@ export function LandingPage() {
           <div className="flex items-center gap-6 font-semibold">
             <a href="#features" className="hover:text-indigo-600 transition-colors">Features</a>
             <a href="#how-it-works" className="hover:text-indigo-600 transition-colors">How It Works</a>
-            <Link to="/demo" className="hover:text-indigo-600 transition-colors">Kirana Demo</Link>
             <Link to="/login" className="hover:text-indigo-600 transition-colors">Sign In</Link>
             <Link to="/register" className="hover:text-indigo-600 transition-colors">Register</Link>
           </div>

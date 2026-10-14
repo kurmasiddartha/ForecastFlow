@@ -68,8 +68,12 @@ class AnalyticsService:
         # 1. Product Inventory Summary & Low Stock Detection
         # -------------------------------------------------------------
         prod_filter: dict = {"is_active": {"$ne": False}}
-        if category_id and ObjectId.is_valid(category_id):
-            prod_filter["category_id"] = ObjectId(category_id)
+        if category_id:
+            prod_filter["category_id"] = (
+                {"$in": [ObjectId(category_id), str(category_id)]}
+                if ObjectId.is_valid(category_id)
+                else category_id
+            )
 
         all_products = await db.products.find(prod_filter).to_list(length=10000)
 

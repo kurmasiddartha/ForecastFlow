@@ -149,10 +149,10 @@ ForecastFlow/
 
 ### 3. Demo Store Login
 
-The application includes a pre-configured demo for **Siddu Kirana & General Store** (featuring 26 fast-moving retail products, 35 days of sales records, and restock alerts):
+The application includes a pre-configured demo for **Rahul Kirana & General Store** (featuring 26 fast-moving retail products, 35 days of sales records, and restock alerts):
 
 - **Login URL:** `http://localhost:5173/login`
-- **Email:** `siddu@kirana.com`
+- **Email:** `rahul@kirana.com`
 - **Password:** `Password123`
 - Or click the **1-Click Demo Login** button directly on the login page.
 

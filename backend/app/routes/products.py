@@ -18,7 +18,7 @@ router = APIRouter(prefix="/products", tags=["Products"])
 @router.get("", response_model=PaginatedProductsResponse, summary="List products with filtering and pagination")
 async def list_products(
     page: int = Query(default=1, ge=1, description="Page number"),
-    page_size: int = Query(default=20, ge=1, le=100, description="Items per page"),
+    page_size: int = Query(default=20, ge=1, le=500, description="Items per page"),
     search: Optional[str] = Query(default=None, description="Search term for product name or SKU"),
     category_id: Optional[str] = Query(default=None, description="Filter by category ID"),
     is_active: Optional[bool] = Query(default=None, description="Filter by active status"),

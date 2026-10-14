@@ -6,9 +6,6 @@ import { useAuth } from '../../context/AuthContext';
 export function PublicNavbar() {
   const { isAuthenticated } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
-
-  const isDemoPage = location.pathname === '/demo';
 
   const closeMenu = () => setMobileMenuOpen(false);
 
@@ -51,17 +48,6 @@ export function PublicNavbar() {
             >
               Kirana Store
             </a>
-            <Link
-              to="/demo"
-              className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg transition-all ${
-                isDemoPage
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-indigo-700 bg-white border border-indigo-200/80 shadow-xs hover:bg-indigo-50/60'
-              }`}
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Interactive Demo</span>
-            </Link>
           </nav>
 
           {/* Right Action Buttons - Desktop */}
@@ -96,23 +82,13 @@ export function PublicNavbar() {
           {/* Mobile Right Bar: Quick Action + Menu Toggle */}
           <div className="flex sm:hidden items-center gap-1.5">
             {!isAuthenticated ? (
-              <>
-                <Link
-                  to="/login"
-                  onClick={closeMenu}
-                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors"
-                >
-                  Sign In
-                </Link>
-                <Link
-                  to="/demo"
-                  onClick={closeMenu}
-                  className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-bold text-white shadow-xs"
-                >
-                  <Sparkles className="h-3 w-3" />
-                  <span>Demo</span>
-                </Link>
-              </>
+              <Link
+                to="/login"
+                onClick={closeMenu}
+                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors"
+              >
+                Sign In
+              </Link>
             ) : (
               <Link
                 to="/dashboard"
@@ -138,17 +114,6 @@ export function PublicNavbar() {
         {mobileMenuOpen && (
           <div className="mt-2 rounded-2xl border border-slate-200/90 bg-white/98 p-4 shadow-xl shadow-slate-900/10 backdrop-blur-2xl sm:hidden animate-in fade-in slide-in-from-top-2 duration-150">
             <div className="space-y-1 pb-3 border-b border-slate-100">
-              <Link
-                to="/demo"
-                onClick={closeMenu}
-                className="flex items-center justify-between rounded-xl bg-indigo-50/80 px-3.5 py-2.5 text-xs font-bold text-indigo-700"
-              >
-                <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-indigo-600" />
-                  <span>Interactive Kirana Demo</span>
-                </div>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
               <a
                 href="/#features"
                 onClick={closeMenu}

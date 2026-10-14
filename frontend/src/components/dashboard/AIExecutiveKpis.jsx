@@ -18,7 +18,7 @@ export function AIExecutiveKpis({ inventoryOverview, salesOverview, restockSumma
   const kpis = [
     {
       title: 'Total Inventory Valuation',
-      value: `$${(inventoryOverview.total_inventory_value ?? 0).toLocaleString(undefined, {
+      value: `₹${(inventoryOverview.total_inventory_value ?? 0).toLocaleString(undefined, {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       })}`,
@@ -30,7 +30,7 @@ export function AIExecutiveKpis({ inventoryOverview, salesOverview, restockSumma
     },
     {
       title: 'Commercial Sales Revenue',
-      value: `$${(salesOverview.total_revenue ?? 0).toLocaleString(undefined, {
+      value: `₹${(salesOverview.total_revenue ?? 0).toLocaleString(undefined, {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       })}`,

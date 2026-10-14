@@ -97,7 +97,8 @@ class CategoryService:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Category not found.")
 
         # Check if products are assigned to this category
-        product_count = await db.products.count_documents({"category_id": category_id})
+        cat_ids = [ObjectId(category_id), category_id] if ObjectId.is_valid(category_id) else [category_id]
+        product_count = await db.products.count_documents({"category_id": {"$in": cat_ids}})
         if product_count > 0:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,

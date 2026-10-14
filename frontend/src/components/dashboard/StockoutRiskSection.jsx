@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldAlert, AlertTriangle, Clock, ArrowRight, DollarSign } from 'lucide-react';
+import { ShieldAlert, AlertTriangle, Clock, ArrowRight, IndianRupee } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export function StockoutRiskSection({ products = [] }) {
@@ -80,7 +80,7 @@ export function StockoutRiskSection({ products = [] }) {
 
                 <div className="mt-2.5 flex items-center justify-between border-t border-slate-200/50 pt-2 text-[11px]">
                   <span className="text-slate-500">
-                    Revenue at risk: <strong className="text-slate-900">${item.revenue_at_risk.toFixed(2)}</strong>
+                    Revenue at risk: <strong className="text-slate-900">₹{item.revenue_at_risk.toFixed(2)}</strong>
                   </span>
                   <Link
                     to="/recommendations"

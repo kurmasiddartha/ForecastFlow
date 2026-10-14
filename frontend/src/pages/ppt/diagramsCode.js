@@ -26,7 +26,7 @@ INSTITUTION: CVR College of Engineering — Department of Computer Science & Eng
    - Security: Stateless JWT HS256 Bearer tokens, Passlib Bcrypt (12 rounds).
 3. Core Mathematical Restock Formula:
    Recommended_Order_Qty = max(0, ceil((Forecast_Demand_During_Lead_Time + Safety_Stock) - (Current_Stock + Incoming_Open_POs)))
-4. Benchmark Operational Data (Siddu Kirana & General Store):
+4. Benchmark Operational Data (Rahul Kirana & General Store):
    - Product: SKU-ATTA-01 "Aashirvaad Shudh Chakki Atta 10kg", Cost: ₹360, Price: ₹420, CurrentStock: 6 (Critical), ReorderPoint: 10, SafetyStock: 5
    - Supplier: SUP-001 "Sri Balaji Wholesale Mandi", LeadTime: 3 Days, Contact: orders@balajimandi.in
    - Category: CAT-GRAIN-01 "Grains & Flours", Aisle: Godown
@@ -48,14 +48,14 @@ export const DIAGRAMS_CODE = {
     prompt: `Generate a detailed UML Object Diagram in PlantUML (@startuml ... @enduml) for the project "ForecastFlow: AI Inventory and Demand Forecasting System for Small Businesses".
 
 Requirements:
-- Show real runtime object instances matching the Siddu Kirana benchmark:
+- Show real runtime object instances matching the Rahul Kirana benchmark:
   1. PurchaseOrder instance (PurchaseOrderID = "PO-0089", OrderDate = "2026-09-24", SupplierID = "SUP-001", Status = "Pending", Total = "₹9,000")
   2. Supplier instance (SupplierID = "SUP-001", Name = "Sri Balaji Mandi", LeadTime = "3 Days", Contact = "orders@balajimandi.in")
   3. Product instance (ProductID = "SKU-ATTA-01", Name = "Aashirvaad Atta 10kg", Price = 420.00, Cost = 360.00, CurrentStock = 6, ReorderPoint = 10)
   4. Category instance (CategoryID = "CAT-GRAIN-01", Name = "Grains & Flours")
   5. StockMovement instance (MovementID = "SM-9042", Date = "2026-09-28", Quantity = -4, Reason = "Sale Deduction")
   6. Order / SalesOrder instance (OrderID = "SO-2026-114", Total = ₹1,680, Payment = "UPI", Status = "Completed")
-  7. Inventory instance (Warehouse = "Siddu Godown", SafetyStock = 5, ReorderPoint = 10)
+  7. Inventory instance (Warehouse = "Rahul Godown", SafetyStock = 5, ReorderPoint = 10)
   8. ForecastModel instance (Champion = "Ridge L2", 7DayDemand = 28, MAE = 1.14)
 - Connect them with labeled relationship arrows:
   - PurchaseOrder -> Product (orders)
@@ -68,7 +68,7 @@ Requirements:
 - Provide valid, standalone PlantUML code that renders on PlantText.com.`,
     mermaid: `classDiagram
     direction TB
-    note "ForecastFlow Benchmark Object Instances (Siddu Kirana)"
+    note "ForecastFlow Benchmark Object Instances (Rahul Kirana)"
     
     class PurchaseOrder {
         PurchaseOrderID = "PO-0089"
@@ -111,7 +111,7 @@ Requirements:
         Status = "Completed"
     }
     class Inventory {
-        Warehouse = "Siddu Godown"
+        Warehouse = "Rahul Godown"
         SafetyStock = 5
         ReorderPoint = 10
     }
@@ -129,7 +129,7 @@ Requirements:
     StockMovement --> Inventory : tracked in
     StockMovement --> ForecastModel : trains`,
     plantuml: `@startuml
-title ForecastFlow - UML Object Diagram (Siddu Kirana Instance)
+title ForecastFlow - UML Object Diagram (Rahul Kirana Instance)
 
 object "PO-0089 : PurchaseOrder" as po {
   PurchaseOrderID = "PO-0089"
@@ -174,8 +174,8 @@ object "SO-114 : Order" as ord {
   Status = "Completed"
 }
 
-object "SidduGodown : Inventory" as inv {
-  Warehouse = "Siddu Godown"
+object "RahulGodown : Inventory" as inv {
+  Warehouse = "Rahul Godown"
   SafetyStock = 5
   ReorderPoint = 10
 }

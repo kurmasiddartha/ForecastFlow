@@ -17,7 +17,6 @@ import { DashboardPage } from '../pages/dashboard/DashboardPage';
 import { ForecastPage } from '../pages/forecasting/ForecastPage';
 import { IntelligencePage } from '../pages/intelligence/IntelligencePage';
 import { RecommendationsPage } from '../pages/recommendations/RecommendationsPage';
-import { DemoPage } from '../pages/demo/DemoPage';
 import { PptPage } from '../pages/ppt/PptPage';
 import { ProtectedRoute } from '../components/common/ProtectedRoute';
 import { PublicNavbar } from '../components/layout/PublicNavbar';
@@ -39,42 +38,6 @@ function RootRoute() {
   }
 
   return isAuthenticated ? <Navigate to="/dashboard" replace /> : <LandingPage />;
-}
-
-/**
- * DemoRoute: Allows both authenticated users (in MainLayout) and prospective
- * visitors (with an open SaaS header) to explore the Kirana store playbook.
- */
-function DemoRoute() {
-  const { isAuthenticated, isLoading } = useAuth();
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-white flex flex-col items-center justify-center gap-3">
-        <div className="h-8 w-8 animate-spin rounded-full border-3 border-indigo-600 border-t-transparent" />
-      </div>
-    );
-  }
-
-  if (isAuthenticated) {
-    return (
-      <ProtectedRoute>
-        <MainLayout>
-          <DemoPage />
-        </MainLayout>
-      </ProtectedRoute>
-    );
-  }
-
-  return (
-    <div className="min-h-screen bg-slate-100 font-sans text-slate-900 antialiased selection:bg-indigo-500 selection:text-white">
-      {/* Top Floating Glass Navigation Bar */}
-      <PublicNavbar />
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-        <DemoPage />
-      </main>
-    </div>
-  );
 }
 
 /**
@@ -125,11 +88,11 @@ export function AppRoutes() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
-      {/* Demo Walkthrough Route (Accessible publicly or in dashboard) */}
-      <Route path="/demo" element={<DemoRoute />} />
+      {/* Redirect old /demo route */}
+      <Route path="/demo" element={<Navigate to="/dashboard" replace />} />
 
-      {/* Project Review PPT Deck & Specs Route (Accessible publicly or in dashboard) */}
-      <Route path="/ppt" element={<PptRoute />} />
+      {/* Project Review PPT Deck & Specs Route (Hidden per request - shows Page Not Found) */}
+      <Route path="/ppt" element={<NotFoundPage />} />
 
       {/* Protected Application Routes */}
       <Route

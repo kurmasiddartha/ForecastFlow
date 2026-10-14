@@ -289,7 +289,7 @@ export function CreateSaleModal({ isOpen, onClose, products = [], onSuccess }) {
                     {/* Unit Price */}
                     <div className="col-span-4 sm:col-span-2">
                       <label className="block text-[11px] font-medium text-slate-500 mb-1">
-                        Price ($)
+                        Price (₹)
                       </label>
                       <input
                         type="number"
@@ -307,7 +307,7 @@ export function CreateSaleModal({ isOpen, onClose, products = [], onSuccess }) {
                         Total
                       </label>
                       <div className="py-2 text-xs font-bold text-slate-900">
-                        ${lineTotal.toFixed(2)}
+                        ₹{lineTotal.toFixed(2)}
                       </div>
                     </div>
 
@@ -337,7 +337,7 @@ export function CreateSaleModal({ isOpen, onClose, products = [], onSuccess }) {
           <div>
             <p className="text-xs text-slate-500 font-medium">Grand Total Amount</p>
             <p className="text-2xl font-black text-slate-900 mt-0.5 tracking-tight">
-              ${totalAmount.toFixed(2)}
+              ₹{totalAmount.toFixed(2)}
             </p>
           </div>
           <div className="text-right text-xs text-slate-500">
@@ -371,7 +371,7 @@ export function CreateSaleModal({ isOpen, onClose, products = [], onSuccess }) {
             ) : (
               <>
                 <ShoppingCart className="h-4 w-4" />
-                Complete Sale (${totalAmount.toFixed(2)})
+                Complete Sale (₹{totalAmount.toFixed(2)})
               </>
             )}
           </button>

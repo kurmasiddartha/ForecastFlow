@@ -264,8 +264,9 @@ class RecommendationService:
                 "product_id": ObjectId(p_id),
                 "product_name": p_name,
                 "product_sku": p_sku,
+                "category_id": ObjectId(c_id) if c_id and ObjectId.is_valid(c_id) else (c_id if c_id else None),
                 "category_name": cat_map.get(c_id, "Uncategorized"),
-                "supplier_id": ObjectId(s_id) if s_id else None,
+                "supplier_id": ObjectId(s_id) if s_id and ObjectId.is_valid(s_id) else (s_id if s_id else None),
                 "supplier_name": supp_name,
                 "forecast_id": forecast_id_obj,
                 "suggested_order_quantity": recommended_qty,
@@ -309,6 +310,7 @@ class RecommendationService:
                 product_id=p_id,
                 product_name=p_name,
                 product_sku=p_sku,
+                category_id=c_id,
                 category_name=cat_map.get(c_id, "Uncategorized"),
                 supplier_id=s_id,
                 supplier_name=supp_name,
@@ -359,10 +361,18 @@ class RecommendationService:
             query["status"] = status_filter.lower()
         if urgency_filter and urgency_filter.upper() != "ALL":
             query["urgency"] = urgency_filter.lower()
-        if category_id and ObjectId.is_valid(category_id):
-            query["category_id"] = ObjectId(category_id)
-        if supplier_id and ObjectId.is_valid(supplier_id):
-            query["supplier_id"] = ObjectId(supplier_id)
+        if category_id:
+            query["category_id"] = (
+                {"$in": [ObjectId(category_id), str(category_id)]}
+                if ObjectId.is_valid(category_id)
+                else category_id
+            )
+        if supplier_id:
+            query["supplier_id"] = (
+                {"$in": [ObjectId(supplier_id), str(supplier_id)]}
+                if ObjectId.is_valid(supplier_id)
+                else supplier_id
+            )
         if search:
             q = search.strip()
             query["$or"] = [
@@ -394,6 +404,7 @@ class RecommendationService:
                     product_id=str(d.get("product_id") or d["_id"]),
                     product_name=d.get("product_name") or "Product",
                     product_sku=d.get("product_sku") or d.get("sku") or "SKU",
+                    category_id=str(d["category_id"]) if d.get("category_id") else None,
                     category_name=d.get("category_name"),
                     supplier_id=str(d["supplier_id"]) if d.get("supplier_id") else None,
                     supplier_name=d.get("supplier_name"),

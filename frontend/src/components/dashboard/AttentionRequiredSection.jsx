@@ -42,7 +42,7 @@ export function AttentionRequiredSection({
       count: deadCount,
       description:
         deadCount > 0
-          ? `${deadCount} ${deadCount === 1 ? 'product has' : 'products have'} stagnant stock ($${Math.round(deadCapital).toLocaleString()} tied up).`
+          ? `${deadCount} ${deadCount === 1 ? 'product has' : 'products have'} stagnant stock (₹${Math.round(deadCapital).toLocaleString()} tied up).`
           : 'Stock turnover is healthy with no dead stock.',
       linkText: 'View excess',
       linkTo: '/intelligence',

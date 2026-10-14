@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { TrendingUp, PackageX, Clock, ArrowRight, DollarSign } from 'lucide-react';
+import { TrendingUp, PackageX, Clock, ArrowRight, IndianRupee } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export function InventoryVelocitySummary({ fastMoving = [], slowDeadSummary }) {
@@ -86,7 +86,7 @@ export function InventoryVelocitySummary({ fastMoving = [], slowDeadSummary }) {
                         {item.units_sold} sold
                       </span>
                       <p className="text-[10px] text-slate-400 mt-0.5">
-                        ${item.revenue.toFixed(2)}
+                        ₹{item.revenue.toFixed(2)}
                       </p>
                     </div>
                   </div>
@@ -105,7 +105,7 @@ export function InventoryVelocitySummary({ fastMoving = [], slowDeadSummary }) {
                 <p className="text-[11px] text-amber-800">{deadCount} products with physical stock but zero recent sales</p>
               </div>
               <span className="text-base font-black text-amber-950">
-                ${deadCapital.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                ₹{deadCapital.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </span>
             </div>
 
@@ -131,7 +131,7 @@ export function InventoryVelocitySummary({ fastMoving = [], slowDeadSummary }) {
 
                     <div className="text-right shrink-0">
                       <span className="rounded bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">
-                        ${item.capital_tied_up.toFixed(2)}
+                        ₹{item.capital_tied_up.toFixed(2)}
                       </span>
                       <p className="text-[10px] text-slate-400 mt-0.5">
                         {item.days_without_sale}d no sales

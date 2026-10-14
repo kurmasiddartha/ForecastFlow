@@ -1,6 +1,6 @@
 import React from 'react';
 import { Modal } from '../common/Modal';
-import { Calendar, Hash, FileText, DollarSign, Package } from 'lucide-react';
+import { Calendar, Hash, FileText, IndianRupee, Package } from 'lucide-react';
 
 export function SaleDetailModal({ isOpen, onClose, sale }) {
   if (!sale) return null;
@@ -40,11 +40,11 @@ export function SaleDetailModal({ isOpen, onClose, sale }) {
 
           <div>
             <span className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-              <DollarSign className="h-3.5 w-3.5 text-emerald-500" />
+              <IndianRupee className="h-3.5 w-3.5 text-emerald-500" />
               Total Amount
             </span>
             <span className="text-base font-black text-emerald-600 mt-0.5 block">
-              ${(sale.total_amount || 0).toFixed(2)}
+              ₹{(sale.total_amount || 0).toFixed(2)}
             </span>
           </div>
         </div>
@@ -88,10 +88,10 @@ export function SaleDetailModal({ isOpen, onClose, sale }) {
                       {item.quantity}
                     </td>
                     <td className="py-3 px-3.5 text-right text-slate-600 font-mono">
-                      ${(item.unit_price || 0).toFixed(2)}
+                      ₹{(item.unit_price || 0).toFixed(2)}
                     </td>
                     <td className="py-3 px-3.5 text-right font-bold text-slate-900 font-mono">
-                      ${(item.total_price || 0).toFixed(2)}
+                      ₹{(item.total_price || 0).toFixed(2)}
                     </td>
                   </tr>
                 ))}
@@ -106,7 +106,7 @@ export function SaleDetailModal({ isOpen, onClose, sale }) {
                   </td>
                   <td></td>
                   <td className="py-3 px-3.5 text-right text-emerald-600 font-black font-mono">
-                    ${(sale.total_amount || 0).toFixed(2)}
+                    ₹{(sale.total_amount || 0).toFixed(2)}
                   </td>
                 </tr>
               </tfoot>

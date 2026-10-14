@@ -159,6 +159,16 @@ def test_recommendation_lifecycle_and_conversion_to_purchase(client, auth_header
 
     target_rec = data["items"][0]
     rec_id = target_rec["id"]
+    assert "category_id" in target_rec
+
+    # Verify category filtering works
+    if target_rec.get("category_id"):
+        cat_filter_res = client.get(
+            f"/api/v1/recommendations?category_id={target_rec['category_id']}&limit=10",
+            headers=auth_headers,
+        )
+        assert cat_filter_res.status_code == 200
+        assert any(r["id"] == rec_id for r in cat_filter_res.json()["items"])
 
     # 2. Update status to approved
     update_res = client.patch(

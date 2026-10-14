@@ -53,7 +53,7 @@ export function VelocityTables({ fastMoving = [], slowMoving = [] }) {
                           </span>
                         </td>
                         <td className="py-3.5 px-3.5 text-right font-bold text-emerald-600 text-sm font-mono">
-                          ${p.revenue.toFixed(2)}
+                          ₹{p.revenue.toFixed(2)}
                         </td>
                         <td className="py-3.5 px-3.5 text-right">
                           <span
@@ -146,7 +146,7 @@ export function VelocityTables({ fastMoving = [], slowMoving = [] }) {
                           {p.current_stock}
                         </td>
                         <td className="py-3.5 px-3.5 text-right font-bold text-slate-900 text-sm font-mono">
-                          ${capitalTied.toFixed(2)}
+                          ₹{capitalTied.toFixed(2)}
                         </td>
                       </tr>
                     );

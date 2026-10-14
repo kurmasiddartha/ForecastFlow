@@ -13,6 +13,7 @@ class Recommendation(MongoBaseModel):
     product_id: PyObjectId = Field(..., description="Referenced Product ID")
     product_name: Optional[str] = Field(default=None, description="Cached product name")
     product_sku: Optional[str] = Field(default=None, description="Cached product SKU")
+    category_id: Optional[PyObjectId] = Field(default=None, description="Referenced Category ID")
     category_name: Optional[str] = Field(default=None, description="Cached category name")
     supplier_id: Optional[PyObjectId] = Field(default=None, description="Referenced Supplier ID")
     supplier_name: Optional[str] = Field(default=None, description="Cached supplier name")

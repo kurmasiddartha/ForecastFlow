@@ -10,8 +10,8 @@ from app.database import init_database_indexes
 
 logger = logging.getLogger("forecastflow.seed")
 
-DEMO_USER_EMAIL = "siddu@kirana.com"
-DEMO_USER_NAME = "Siddu (Siddu Kirana & General Store)"
+DEMO_USER_EMAIL = "rahul@kirana.com"
+DEMO_USER_NAME = "Rahul (Rahul Kirana & General Store)"
 DEMO_PASSWORD_PLAIN = "Password123"
 
 # Also support current user email if needed
@@ -21,14 +21,14 @@ CURRENT_USER_EMAIL = "kurmasiddartha@gmail.com"
 async def seed_siddu_shop_data(db: AsyncIOMotorDatabase) -> Dict[str, Any]:
     """Wipes operational test data and seeds a full, realistic Kirana store catalog,
     suppliers, categories, and 35 days of student & neighborhood customer sales."""
-    logger.info("Starting seed process for Siddu Kirana & General Store...")
+    logger.info("Starting seed process for Rahul Kirana & General Store...")
 
     now = datetime.now(timezone.utc)
 
     # 1. Ensure Demo User Accounts exist and have active credentials
     hashed_pwd = hash_password(DEMO_PASSWORD_PLAIN)
     
-    # Siddu Demo User
+    # Rahul Demo User
     await db.users.update_one(
         {"email": DEMO_USER_EMAIL},
         {
@@ -44,6 +44,21 @@ async def seed_siddu_shop_data(db: AsyncIOMotorDatabase) -> Dict[str, Any]:
         },
         upsert=True,
     )
+
+    # Also keep legacy siddu@kirana.com synced with Rahul name in case cached tokens or autofill are used
+    await db.users.update_one(
+        {"email": "siddu@kirana.com"},
+        {
+            "$set": {
+                "full_name": DEMO_USER_NAME,
+                "hashed_password": hashed_pwd,
+                "role": "admin",
+                "is_active": True,
+                "updated_at": now,
+            },
+        },
+        upsert=False,
+    )
     
     # Also ensure kurmasiddartha@gmail.com is set up with the same password so currently logged in session works
     await db.users.update_one(
@@ -51,7 +66,7 @@ async def seed_siddu_shop_data(db: AsyncIOMotorDatabase) -> Dict[str, Any]:
         {
             "$set": {
                 "email": CURRENT_USER_EMAIL,
-                "full_name": "Kurma Siddartha (Siddu Kirana)",
+                "full_name": "Kurma Siddartha (Rahul Kirana)",
                 "hashed_password": hashed_pwd,
                 "role": "admin",
                 "is_active": True,
@@ -640,7 +655,9 @@ async def seed_siddu_shop_data(db: AsyncIOMotorDatabase) -> Dict[str, Any]:
 
                 line_total = round(qty * prod["selling_price"], 2)
                 sale_items.append({
-                    "product_id": prod["_id"],
+                    "product_id": str(prod["_id"]),
+                    "product_sku": prod.get("sku"),
+                    "product_name": prod.get("name"),
                     "quantity": qty,
                     "unit_price": prod["selling_price"],
                     "total_price": line_total,
@@ -682,7 +699,9 @@ async def seed_siddu_shop_data(db: AsyncIOMotorDatabase) -> Dict[str, Any]:
         "product_name": sting["name"],
         "product_sku": sting["sku"],
         "category_id": sting["category_id"],
+        "category_name": "Cold Beverages & Energy Drinks",
         "supplier_id": sting["supplier_id"],
+        "supplier_name": "Balaji Snacks & Cold Beverages Agency",
         "current_stock": sting["current_stock"],
         "incoming_stock": 0,
         "forecast_demand": 48.0,
@@ -718,7 +737,9 @@ async def seed_siddu_shop_data(db: AsyncIOMotorDatabase) -> Dict[str, Any]:
         "product_name": dm["name"],
         "product_sku": dm["sku"],
         "category_id": dm["category_id"],
+        "category_name": "Instant Foods, Snacks & Confectionery",
         "supplier_id": dm["supplier_id"],
+        "supplier_name": "Balaji Snacks & Cold Beverages Agency",
         "current_stock": 0,
         "incoming_stock": 0,
         "forecast_demand": 21.0,
@@ -754,7 +775,9 @@ async def seed_siddu_shop_data(db: AsyncIOMotorDatabase) -> Dict[str, Any]:
         "product_name": tu["name"],
         "product_sku": tu["sku"],
         "category_id": tu["category_id"],
+        "category_name": "Cold Beverages & Energy Drinks",
         "supplier_id": tu["supplier_id"],
+        "supplier_name": "Balaji Snacks & Cold Beverages Agency",
         "current_stock": tu["current_stock"],
         "incoming_stock": 0,
         "forecast_demand": 24.0,
@@ -790,7 +813,9 @@ async def seed_siddu_shop_data(db: AsyncIOMotorDatabase) -> Dict[str, Any]:
         "product_name": eggs["name"],
         "product_sku": eggs["sku"],
         "category_id": eggs["category_id"],
+        "category_name": "Daily Dairy & Bakery",
         "supplier_id": eggs["supplier_id"],
+        "supplier_name": "Local Dairy & Bakery Morning Route",
         "current_stock": eggs["current_stock"],
         "incoming_stock": 0,
         "forecast_demand": 25.0,

@@ -14,7 +14,7 @@ import {
   RefreshCw,
   PlusCircle,
   SlidersHorizontal,
-  DollarSign,
+  IndianRupee,
   PackageCheck,
   CheckCircle2,
   AlertCircle,
@@ -229,13 +229,13 @@ export function InventoryPage() {
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Inventory Valuation</span>
-            <DollarSign className="h-4 w-4 text-slate-400" />
+            <IndianRupee className="h-4 w-4 text-slate-400" />
           </div>
           <div className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-            ${summary ? summary.inventory_value_cost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00'}
+            ₹{summary ? summary.inventory_value_cost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00'}
           </div>
           <p className="mt-1 text-xs text-slate-500 truncate">
-            Retail: ${summary ? summary.inventory_value_retail.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00'}
+            Retail: ₹{summary ? summary.inventory_value_retail.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00'}
           </p>
         </div>
       </div>

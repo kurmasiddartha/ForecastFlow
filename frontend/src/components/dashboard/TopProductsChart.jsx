@@ -25,7 +25,7 @@ const CustomTooltip = ({ active, payload }) => {
             Units Sold: <span className="font-bold">{data.units_sold}</span>
           </p>
           <p className="text-emerald-600 font-semibold">
-            Revenue: <span className="font-bold">${data.revenue.toFixed(2)}</span>
+            Revenue: <span className="font-bold">₹{data.revenue.toFixed(2)}</span>
           </p>
         </div>
       </div>

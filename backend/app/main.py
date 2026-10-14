@@ -22,6 +22,13 @@ async def lifespan(app: FastAPI):
     connected = await mongo_manager.connect()
     if connected and mongo_manager.db is not None:
         await init_database_indexes(mongo_manager.db)
+        try:
+            cursor = mongo_manager.db.users.find({"full_name": {"$regex": "siddu", "$options": "i"}})
+            async for doc in cursor:
+                new_name = doc["full_name"].replace("Siddu", "Rahul").replace("siddu", "rahul")
+                await mongo_manager.db.users.update_one({"_id": doc["_id"]}, {"$set": {"full_name": new_name}})
+        except Exception as e:
+            logger.warning("Could not auto-migrate user names: %s", e)
     else:
         logger.warning(
             "MongoDB not currently connected. System started in degraded state. "
@@ -61,6 +68,15 @@ def create_application() -> FastAPI:
 
     # Versioned API routes
     app.include_router(api_router, prefix=settings.API_V1_STR)
+
+    @app.exception_handler(Exception)
+    async def global_exception_handler(request, exc: Exception):
+        logger.exception("Unhandled error processing %s: %s", request.url.path, exc)
+        from fastapi.responses import JSONResponse
+        return JSONResponse(
+            status_code=500,
+            content={"detail": f"Internal server error: {str(exc)}"},
+        )
 
     @app.get("/", tags=["System"], summary="API Root")
     async def root():

@@ -24,7 +24,7 @@ const CustomTooltip = ({ active, payload, label }) => {
         <div className="space-y-1">
           <div className="flex items-center justify-between gap-4 text-emerald-600 font-semibold">
             <span>Revenue:</span>
-            <span>${Number(revenue).toFixed(2)}</span>
+            <span>₹{Number(revenue).toFixed(2)}</span>
           </div>
           <div className="flex items-center justify-between gap-4 text-sky-600 font-medium">
             <span>Units Sold:</span>
@@ -85,7 +85,7 @@ export function SalesOverTimeChart({ data = [] }) {
               Period Total
             </p>
             <p className="text-base font-black text-emerald-600">
-              ${totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              ₹{totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </p>
           </div>
           <div className="border-l border-slate-200 pl-4">
@@ -119,7 +119,7 @@ export function SalesOverTimeChart({ data = [] }) {
               tickLine={false}
               axisLine={{ stroke: '#e2e8f0' }}
               tick={{ fill: '#64748b', fontSize: 11 }}
-              tickFormatter={(v) => `$${v}`}
+              tickFormatter={(v) => `₹${v}`}
             />
             <Tooltip content={<CustomTooltip />} />
             <Area

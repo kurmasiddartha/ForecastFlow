@@ -32,7 +32,7 @@ async def create_purchase(
 )
 async def list_purchases(
     page: int = Query(default=1, ge=1, description="Page number"),
-    page_size: int = Query(default=20, ge=1, le=100, description="Items per page"),
+    page_size: int = Query(default=20, ge=1, le=500, description="Items per page"),
     supplier_id: Optional[str] = Query(default=None, description="Filter by supplier ID"),
     status: Optional[str] = Query(default=None, description="Filter by purchase status"),
     db: AsyncIOMotorDatabase = Depends(get_database),
@@ -58,3 +58,18 @@ async def get_purchase(
     current_user: UserResponse = Depends(get_current_active_user),
 ) -> PurchaseResponse:
     return await purchase_service.get_purchase(db, purchase_id)
+
+
+@router.patch(
+    "/{purchase_id}/receive",
+    response_model=PurchaseResponse,
+    summary="Mark purchase order as received",
+    description="Transitions an ordered purchase order to received status, automatically adds units to product inventory and logs stock movements.",
+)
+async def receive_purchase(
+    purchase_id: str,
+    db: AsyncIOMotorDatabase = Depends(get_database),
+    current_user: UserResponse = Depends(get_current_active_user),
+) -> PurchaseResponse:
+    return await purchase_service.receive_purchase(db, purchase_id)
+

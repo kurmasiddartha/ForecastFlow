@@ -393,7 +393,7 @@ export function DiagramsViewer({ initialDiagram = 'object' }) {
               {codeLang === 'prompt' ? (
                 <>
                   <strong className="text-purple-300">How to use this AI Prompt:</strong> Copy and paste this prompt directly into{' '}
-                  <strong className="text-white">ChatGPT, Claude, or Google Gemini</strong>. The prompt feeds the model with complete ForecastFlow domain context (Siddu Kirana data, Ridge ML tournament, FastAPI 3-tier architecture, and restocking formulas), directing the LLM to generate precise, production-ready PlantUML code.
+                  <strong className="text-white">ChatGPT, Claude, or Google Gemini</strong>. The prompt feeds the model with complete ForecastFlow domain context (Rahul Kirana data, Ridge ML tournament, FastAPI 3-tier architecture, and restocking formulas), directing the LLM to generate precise, production-ready PlantUML code.
                 </>
               ) : codeLang === 'plantuml' ? (
                 <>
@@ -463,7 +463,7 @@ function ObjectDiagramCanvas() {
           UML Object Diagram &mdash; ForecastFlow System Instances
         </h3>
         <p className="text-xs text-slate-500">
-          Modeled with real benchmark instances: Siddu Kirana, Aashirvaad Atta, and automated replenishment orders
+          Modeled with real benchmark instances: Rahul Kirana, Aashirvaad Atta, and automated replenishment orders
         </p>
       </div>
 
@@ -608,7 +608,7 @@ function ObjectDiagramCanvas() {
           <rect width="180" height="26" rx="4" fill="#059669" />
           <text x="90" y="18" textAnchor="middle" fill="white" fontWeight="bold" fontSize="12">Inventory</text>
           <line x1="0" y1="26" x2="180" y2="26" stroke="#059669" strokeWidth="2" />
-          <text x="8" y="42" fontSize="10" fill="#0f172a" fontFamily="monospace">Warehouse = "Siddu Godown"</text>
+          <text x="8" y="42" fontSize="10" fill="#0f172a" fontFamily="monospace">Warehouse = "Rahul Godown"</text>
           <text x="8" y="56" fontSize="10" fill="#0f172a" fontFamily="monospace">SafetyStock = 5 | Reorder = 10</text>
         </g>
 

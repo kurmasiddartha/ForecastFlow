@@ -40,7 +40,7 @@ export function IntelligenceKpis({ summary }) {
           </span>
         </div>
         <p className="text-xs text-slate-500 mt-1 truncate">
-          ${Number(potential_revenue_at_risk).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} potential revenue at risk
+          ₹{Number(potential_revenue_at_risk).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} potential revenue at risk
         </p>
       </div>
 
@@ -52,7 +52,7 @@ export function IntelligenceKpis({ summary }) {
         </div>
         <div className="mt-2 flex items-baseline gap-2">
           <span className="text-2xl font-bold tracking-tight text-slate-900">
-            ${Number(dead_stock_capital_tied_up).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            ₹{Number(dead_stock_capital_tied_up).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </span>
         </div>
         <p className="text-xs text-slate-500 mt-1 truncate">
@@ -68,7 +68,7 @@ export function IntelligenceKpis({ summary }) {
         </div>
         <div className="mt-2 flex items-baseline gap-2">
           <span className="text-2xl font-bold tracking-tight text-slate-900">
-            ${Number(excess_capital_tied_up).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            ₹{Number(excess_capital_tied_up).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </span>
         </div>
         <p className="text-xs text-slate-500 mt-1 truncate">

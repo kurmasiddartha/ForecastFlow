@@ -71,8 +71,14 @@ class AuthService:
         })
 
         # Self-provision owner or demo account if missing
-        if not user_doc and (normalized_email in ["kurmasiddartha@gmail.com", "siddu@kirana.com"] or "demo" in normalized_email):
-            name = "Kurma Siddartha" if "kurma" in normalized_email else "Siddu (Siddu Kirana)"
+        is_demo_or_owner = (
+            normalized_email in ["kurmasiddartha@gmail.com", "siddu@kirana.com", "rahul@kirana.com"]
+            or "demo" in normalized_email
+            or "rahul" in normalized_email
+        )
+
+        if not user_doc and is_demo_or_owner:
+            name = "Kurma Siddartha (Rahul Kirana)" if "kurma" in normalized_email else "Rahul (Rahul Kirana & General Store)"
             hashed = hash_password(data.password)
             new_user = {
                 "email": normalized_email,
@@ -94,9 +100,18 @@ class AuthService:
                 headers={"WWW-Authenticate": "Bearer"},
             )
 
+        # Automatically update any legacy "Siddu" name to "Rahul"
+        if "siddu" in user_doc.get("full_name", "").lower():
+            updated_name = user_doc["full_name"].replace("Siddu", "Rahul").replace("siddu", "rahul")
+            await db.users.update_one(
+                {"_id": user_doc["_id"]},
+                {"$set": {"full_name": updated_name, "updated_at": now}}
+            )
+            user_doc["full_name"] = updated_name
+
         if not verify_password(data.password, user_doc.get("hashed_password", "")):
             # Self-healing password update for the primary owner or demo account
-            if normalized_email in ["kurmasiddartha@gmail.com", "siddu@kirana.com"] or "demo" in normalized_email:
+            if is_demo_or_owner:
                 new_hash = hash_password(data.password)
                 await db.users.update_one(
                     {"_id": user_doc["_id"]},
@@ -175,6 +190,14 @@ class AuthService:
         user_doc = await db.users.find_one({"_id": ObjectId(user_id)})
         if not user_doc:
             return None
+
+        if "siddu" in user_doc.get("full_name", "").lower():
+            updated_name = user_doc["full_name"].replace("Siddu", "Rahul").replace("siddu", "rahul")
+            await db.users.update_one(
+                {"_id": user_doc["_id"]},
+                {"$set": {"full_name": updated_name}}
+            )
+            user_doc["full_name"] = updated_name
 
         return _serialize_user(user_doc)
 

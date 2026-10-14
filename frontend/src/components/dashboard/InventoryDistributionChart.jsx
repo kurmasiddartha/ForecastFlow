@@ -22,7 +22,7 @@ const CustomTooltip = ({ active, payload, label }) => {
         <div className="space-y-1">
           <div className="flex items-center justify-between gap-4 text-indigo-600 font-semibold">
             <span>Capital Value:</span>
-            <span>${Number(value).toFixed(2)}</span>
+            <span>₹{Number(value).toFixed(2)}</span>
           </div>
           <div className="flex items-center justify-between gap-4 text-slate-600">
             <span>Physical Units:</span>
@@ -90,7 +90,7 @@ export function InventoryDistributionChart({ data = [] }) {
               tickLine={false}
               axisLine={{ stroke: '#e2e8f0' }}
               tick={{ fill: '#64748b', fontSize: 11 }}
-              tickFormatter={(v) => `$${v}`}
+              tickFormatter={(v) => `₹${v}`}
             />
             <Tooltip content={<CustomTooltip />} />
             <Bar dataKey="inventory_value" fill="#6366f1" radius={[6, 6, 0, 0]} />

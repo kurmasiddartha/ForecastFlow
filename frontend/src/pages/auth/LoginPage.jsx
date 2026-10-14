@@ -49,7 +49,7 @@ export function LoginPage() {
 
   const handleQuickDemoLogin = async () => {
     setFormData({
-      email: 'siddu@kirana.com',
+      email: 'rahul@kirana.com',
       password: 'Password123',
     });
     setIsSubmitting(true);
@@ -61,7 +61,7 @@ export function LoginPage() {
         console.warn('Seed attempt caught:', seedErr);
       }
       await login({
-        email: 'siddu@kirana.com',
+        email: 'rahul@kirana.com',
         password: 'Password123',
       });
       navigate(from, { replace: true });
@@ -144,7 +144,7 @@ export function LoginPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <Store className="h-3.5 w-3.5 text-indigo-600" />
-              <span className="text-xs font-bold text-slate-900">Siddu Kirana & General Store</span>
+              <span className="text-xs font-bold text-slate-900">Rahul Kirana & General Store</span>
             </div>
             <span className="rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2 py-0.5 border border-indigo-200">
               Demo Store
@@ -158,14 +158,14 @@ export function LoginPage() {
               type="button"
               onClick={() => {
                 setFormData({
-                  email: 'siddu@kirana.com',
+                  email: 'rahul@kirana.com',
                   password: 'Password123',
                 });
               }}
               className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-white px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 hover:border-indigo-300 shadow-xs transition-all cursor-pointer"
             >
               <span>Auto-Fill</span>
-              <span className="font-normal text-slate-400 text-[11px]">(siddu@kirana.com)</span>
+              <span className="font-normal text-slate-400 text-[11px]">(rahul@kirana.com)</span>
             </button>
             <button
               type="button"

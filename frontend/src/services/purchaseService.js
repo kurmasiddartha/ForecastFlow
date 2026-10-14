@@ -17,4 +17,9 @@ export const purchaseService = {
   async get(id) {
     return api.get(`${api.versionPath}/purchases/${id}`);
   },
+
+  async receive(id) {
+    return api.patch(`${api.versionPath}/purchases/${id}/receive`);
+  },
 };
+

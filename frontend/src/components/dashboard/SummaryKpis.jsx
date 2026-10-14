@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Box,
-  DollarSign,
+  IndianRupee,
   AlertTriangle,
   TrendingUp,
   ShoppingBag,
@@ -40,9 +40,9 @@ export function SummaryKpis({ summary, isLoading }) {
     },
     {
       title: 'Inventory Value',
-      value: `$${(summary.inventory_value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+      value: `₹${(summary.inventory_value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
       subtitle: 'Valued at acquisition cost',
-      icon: DollarSign,
+      icon: IndianRupee,
       color: 'text-indigo-600 bg-indigo-50 border-indigo-100',
       link: '/inventory',
     },
@@ -60,7 +60,7 @@ export function SummaryKpis({ summary, isLoading }) {
     },
     {
       title: 'Total Sales Revenue',
-      value: `$${(summary.total_sales_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+      value: `₹${(summary.total_sales_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
       subtitle: `${summary.total_sales_count || 0} orders in period`,
       icon: TrendingUp,
       color: 'text-emerald-600 bg-emerald-50 border-emerald-100',
@@ -68,7 +68,7 @@ export function SummaryKpis({ summary, isLoading }) {
     },
     {
       title: 'Procurement Spend',
-      value: `$${(summary.total_purchases_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+      value: `₹${(summary.total_purchases_amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
       subtitle: `${summary.total_purchases_count || 0} purchase orders`,
       icon: ShoppingBag,
       color: 'text-violet-600 bg-violet-50 border-violet-100',

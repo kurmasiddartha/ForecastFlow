@@ -60,7 +60,11 @@ class ProductService:
             filter_query["is_active"] = is_active
 
         if category_id:
-            filter_query["category_id"] = category_id
+            filter_query["category_id"] = (
+                {"$in": [ObjectId(category_id), str(category_id)]}
+                if ObjectId.is_valid(category_id)
+                else category_id
+            )
 
         if search:
             escaped_search = search.strip()

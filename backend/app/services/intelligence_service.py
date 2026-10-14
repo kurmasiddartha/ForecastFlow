@@ -134,8 +134,12 @@ class InventoryIntelligenceService:
 
         # 2. Fetch active products
         query: Dict[str, Any] = {"is_active": {"$ne": False}}
-        if category_id and ObjectId.is_valid(category_id):
-            query["category_id"] = ObjectId(category_id)
+        if category_id:
+            query["category_id"] = (
+                {"$in": [ObjectId(category_id), str(category_id)]}
+                if ObjectId.is_valid(category_id)
+                else category_id
+            )
 
         products_cursor = db.products.find(query)
         products = await products_cursor.to_list(length=5000)
