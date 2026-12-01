@@ -23,6 +23,7 @@ import { supplierService } from '../../services/supplierService';
 import { saleService } from '../../services/saleService';
 import { forecastingService } from '../../services/forecastingService';
 import { inventoryService } from '../../services/inventoryService';
+import { getProductImage } from '../../utils/productImages';
 
 export function DatasetPreviewModal({ isOpen, onClose }) {
   const [activeTab, setActiveTab] = useState('products');
@@ -268,7 +269,7 @@ export function DatasetPreviewModal({ isOpen, onClose }) {
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
-                Full-spectrum operational dataset: 26 catalog SKUs, multi-item customer baskets, time-series features & supplier lead times.
+                Full-spectrum operational dataset: 55 catalog SKUs, multi-item customer baskets, time-series features & supplier lead times.
               </p>
             </div>
           </div>
@@ -468,8 +469,18 @@ export function DatasetPreviewModal({ isOpen, onClose }) {
                             <td className="py-2.5 px-3.5 font-mono font-bold text-slate-900">
                               {p.sku}
                             </td>
-                            <td className="py-2.5 px-3.5 font-semibold text-slate-900 max-w-xs truncate" title={p.name}>
-                              {p.name}
+                            <td className="py-2.5 px-3.5 font-semibold text-slate-900 max-w-xs">
+                              <div className="flex items-center gap-2">
+                                <img
+                                  src={getProductImage(p)}
+                                  alt=""
+                                  className="h-7 w-7 rounded-md object-contain bg-slate-50 border border-slate-200 shrink-0"
+                                  onError={(e) => {
+                                    e.target.src = 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80';
+                                  }}
+                                />
+                                <span className="truncate" title={p.name}>{p.name}</span>
+                              </div>
                             </td>
                             <td className="py-2.5 px-3.5">
                               <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">

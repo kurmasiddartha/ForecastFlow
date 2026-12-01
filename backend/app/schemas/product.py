@@ -17,6 +17,7 @@ class ProductBase(BaseModel):
     target_stock_level: int = Field(default=50, ge=0, description="Optimal target inventory level")
     safety_stock: int = Field(default=10, ge=0, description="Buffer stock for demand variance")
     is_active: bool = Field(default=True, description="Active status in catalog")
+    image_url: Optional[str] = Field(default=None, description="Product image URL")
 
 
 class ProductCreate(ProductBase):
@@ -37,6 +38,7 @@ class ProductUpdate(BaseModel):
     target_stock_level: Optional[int] = Field(default=None, ge=0)
     safety_stock: Optional[int] = Field(default=None, ge=0)
     is_active: Optional[bool] = None
+    image_url: Optional[str] = None
 
 
 class ProductResponse(ProductBase):

@@ -27,7 +27,7 @@ const CustomTooltip = ({ active, payload }) => {
         <p className="font-bold text-slate-900 mb-1">{data.category}</p>
         <div className="space-y-0.5">
           <p className="text-emerald-600 font-semibold">
-            Revenue: <span className="font-bold">${data.revenue.toFixed(2)}</span>
+            Revenue: <span className="font-bold">₹{data.revenue.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
           </p>
           <p className="text-sky-600 font-medium">
             Units: <span className="font-bold">{data.units_sold}</span>
@@ -63,7 +63,7 @@ export function CategorySalesChart({ data = [] }) {
             Category Revenue Share
           </h3>
           <span className="text-[11px] font-semibold text-slate-500">
-            ${totalCatRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            ₹{totalCatRevenue.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </span>
         </div>
         <p className="text-xs text-slate-500 mt-0.5">

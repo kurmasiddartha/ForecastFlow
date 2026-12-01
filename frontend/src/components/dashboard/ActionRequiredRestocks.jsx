@@ -101,7 +101,7 @@ export function ActionRequiredRestocks({
 
                     {/* Estimated Cost */}
                     <td className="py-4 px-3 text-right whitespace-nowrap text-sm font-bold text-slate-900">
-                      ${rec.estimated_cost.toFixed(2)}
+                      ₹{rec.estimated_cost.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </td>
 
                     {/* Action */}

@@ -29,6 +29,16 @@ async def lifespan(app: FastAPI):
                 await mongo_manager.db.users.update_one({"_id": doc["_id"]}, {"$set": {"full_name": new_name}})
         except Exception as e:
             logger.warning("Could not auto-migrate user names: %s", e)
+
+        try:
+            from app.services.seed_service import PRODUCT_IMAGE_MAP
+            for sku, img_url in PRODUCT_IMAGE_MAP.items():
+                await mongo_manager.db.products.update_many(
+                    {"sku": sku, "$or": [{"image_url": None}, {"image_url": {"$exists": False}}]},
+                    {"$set": {"image_url": img_url}}
+                )
+        except Exception as e:
+            logger.warning("Could not auto-migrate product images: %s", e)
     else:
         logger.warning(
             "MongoDB not currently connected. System started in degraded state. "

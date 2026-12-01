@@ -60,7 +60,7 @@ export function Header({ onToggleMobileMenu, isMobileMenuOpen = false }) {
                 type="button"
                 onClick={() => setIsDatasetOpen(true)}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200/90 bg-indigo-50/90 hover:bg-indigo-100 text-indigo-700 px-2.5 sm:px-3 py-1.5 text-xs font-bold shadow-2xs transition-all active:scale-[0.98] cursor-pointer"
-                title="Preview complete operational dataset (26 catalog SKUs, ML features, sales & suppliers)"
+                title="Preview complete operational dataset (55 catalog SKUs, ML features, sales & suppliers)"
               >
                 <Database className="h-3.5 w-3.5 text-indigo-600" />
                 <span className="hidden sm:inline">Dataset Preview</span>

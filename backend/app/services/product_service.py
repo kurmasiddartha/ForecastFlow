@@ -35,6 +35,7 @@ def _serialize_product(
         target_stock_level=int(doc.get("target_stock_level", 50)),
         safety_stock=int(doc.get("safety_stock", 10)),
         is_active=bool(doc.get("is_active", True)),
+        image_url=doc.get("image_url"),
         category_name=(category_map or {}).get(cat_id),
         supplier_name=(supplier_map or {}).get(supp_id) if supp_id else None,
         created_at=doc.get("created_at", datetime.now(timezone.utc)),
@@ -160,6 +161,7 @@ class ProductService:
             "target_stock_level": data.target_stock_level,
             "safety_stock": data.safety_stock,
             "is_active": data.is_active,
+            "image_url": data.image_url.strip() if data.image_url else None,
             "created_at": now,
             "updated_at": now,
         }
@@ -238,6 +240,8 @@ class ProductService:
             update_fields["safety_stock"] = data.safety_stock
         if data.is_active is not None:
             update_fields["is_active"] = data.is_active
+        if data.image_url is not None:
+            update_fields["image_url"] = data.image_url.strip() if data.image_url else None
 
         if update_fields:
             update_fields["updated_at"] = datetime.now(timezone.utc)
